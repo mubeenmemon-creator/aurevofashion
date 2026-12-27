@@ -1,7 +1,10 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
+import { Archivo_800ExtraBold, Archivo_900Black } from "@expo-google-fonts/archivo";
+import { DMSans_400Regular, DMSans_500Medium, DMSans_700Bold } from "@expo-google-fonts/dm-sans";
 import Constants from "expo-constants";
+import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
@@ -19,6 +22,9 @@ import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
+import { LovableApiGate } from "../components/lovable-api-gate";
+import { BagProvider } from "../lib/bag";
+import { StoreProvider } from "../lib/store";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
 declare const document: {
@@ -57,6 +63,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsLoaded, fontsError] = useFonts({ Archivo_800ExtraBold, Archivo_900Black, DMSans_400Regular, DMSans_500Medium, DMSans_700Bold });
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +78,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || (!fontsLoaded && !fontsError)) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -85,14 +92,34 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
+                <StoreProvider>
+                  <BagProvider>
+                    <LovableApiGate>
+                      <ExpandHost>
+                        <Stack
+                          screenOptions={{
+                            headerShown: false,
+                            ...platformStackOptions,
+                            headerBackButtonDisplayMode: "minimal",
+                            headerShadowVisible: false,
+                            headerTintColor: navigationThemes[scheme].colors.text,
+                            headerStyle: { backgroundColor: navigationThemes[scheme].colors.background },
+                            headerTitleStyle: { fontFamily: "Archivo_800ExtraBold", color: navigationThemes[scheme].colors.text },
+                            contentStyle: { backgroundColor: navigationThemes[scheme].colors.background },
+                          }}
+                        >
+                          <Stack.Screen name="(tabs)" />
+                          <Stack.Screen name="product/[id]" />
+                          <Stack.Screen name="checkout" options={{ headerShown: true, title: "Checkout" }} />
+                          <Stack.Screen name="order-placed" options={{ gestureEnabled: false }} />
+                          <Stack.Screen name="track" options={{ headerShown: true, title: "Track your order" }} />
+                          <Stack.Screen name="size-chart" options={{ headerShown: true, title: "Size chart" }} />
+                          <Stack.Screen name="info/[slug]" options={{ headerShown: true, title: "" }} />
+                        </Stack>
+                      </ExpandHost>
+                    </LovableApiGate>
+                  </BagProvider>
+                </StoreProvider>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>
