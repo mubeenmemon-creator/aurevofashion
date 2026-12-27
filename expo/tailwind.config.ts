@@ -24,9 +24,17 @@ export default {
         destructive: { DEFAULT: semantic("destructive"), foreground: semantic("destructive-foreground") },
         border: semantic("border"),
         input: semantic("input"),
+        gold: semantic("gold"),
       },
       // Spacing steps (Space and rhythm): gap-item, px-margin, mt-group, pt-pause, …; mirrored as `space` in lib/theme.ts.
       spacing: { inline: "4px", stack: "8px", item: "12px", inset: "16px", margin: "20px", group: "32px", pause: "48px", hero: "96px" },
+      fontFamily: {
+        display: ["Archivo_900Black"],
+        heading: ["Archivo_800ExtraBold"],
+        body: ["DMSans_400Regular"],
+        "body-medium": ["DMSans_500Medium"],
+        "body-bold": ["DMSans_700Bold"],
+      },
       borderWidth: { hairline: hairlineWidth() },
       height: { hairline: hairlineWidth() },
       borderRadius: {

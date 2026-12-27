@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Pocket App Builder",
+    "name": "Aurevo",
     "slug": "pd78b657e58ab452fb5c907b241f43c28",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "pd78b657e58ab452fb5c907b241f43c28",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
