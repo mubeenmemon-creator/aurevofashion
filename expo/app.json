@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Pocket App Builder",
+    "slug": "pd78b657e58ab452fb5c907b241f43c28",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "pd78b657e58ab452fb5c907b241f43c28",
+    "platforms": ["ios", "android", "web"],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.pocketappbuilder.gpgv6f"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/lovable-android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font"
+    ],
+    "android": {
+      "package": "app.pocketappbuilder.gpgv6f"
+    }
+  }
+}
