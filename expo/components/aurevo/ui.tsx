@@ -141,7 +141,7 @@ export function ProductCard({ product, width }: { product: Product; width: numbe
   return (
     <ZoomLink href={{ pathname: "/product/[id]", params: { id: product.id } }} style={{ width }} accessibilityLabel={`${product.name}, ${formatRs(product.price)}${product.soldOut ? ", sold out" : ""}`}>
       <View>
-        <Photo path={product.images[0]} label={product.name} className="rounded-control" />
+        <Photo path={product.images[0]} label={product.name} className="aspect-[4/5] rounded-control" />
         {product.soldOut ? (
           <View className="absolute left-stack top-stack rounded-control bg-[#151515] px-stack py-inline">
             <Text className="font-heading text-[11px] uppercase text-white" style={{ letterSpacing: 0.6 }}>

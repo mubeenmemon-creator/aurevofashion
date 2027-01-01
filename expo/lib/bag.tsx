@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { CreateOrderOutput } from "./api.gen";
 import { bagTotals, type BagTotals } from "./pricing";
 import { useStore, type Product } from "./store";
+import type { OrderCustomer } from "./whatsapp";
 
 const BAG_KEY = "aurevo.bag.v1";
 const ORDER_KEY = "aurevo.lastOrder.v1";
@@ -30,6 +31,8 @@ export interface ResolvedLine extends BagLine {
 export interface LastOrder {
   order: CreateOrderOutput;
   phone: string;
+  /** Who the order is for; orders placed before this was kept have none. */
+  customer?: OrderCustomer;
 }
 
 interface BagValue {

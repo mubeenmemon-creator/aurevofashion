@@ -2,6 +2,7 @@ import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
+import { claimOwnerAccess } from "@/lib/admin.functions";
 
 export interface AdminState {
   loading: boolean;
@@ -22,7 +23,16 @@ export function useAdmin(): AdminState {
         return;
       }
       const { data } = await supabase.rpc("has_role", { _user_id: session.user.id, _role: "admin" });
-      if (alive) setState({ loading: false, session, isAdmin: data === true });
+      let isAdmin = data === true;
+      if (!isAdmin) {
+        // The owner's first sign-in: the server grants the role when this login is OWNER_EMAIL.
+        try {
+          isAdmin = (await claimOwnerAccess()).admin;
+        } catch {
+          isAdmin = false;
+        }
+      }
+      if (alive) setState({ loading: false, session, isAdmin });
     };
     // Supabase calls made inside this callback can lock, so the check runs just after it.
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {

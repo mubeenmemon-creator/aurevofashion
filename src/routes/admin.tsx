@@ -48,10 +48,9 @@ function AdminLayout() {
       <main className="flex min-h-screen items-center justify-center bg-secondary px-4">
         <div className="w-full max-w-sm space-y-4 border border-border bg-background p-6">
           <Wordmark />
-          <h1 className="font-display text-xl font-extrabold">Owner access is not switched on yet</h1>
+          <h1 className="font-display text-xl font-extrabold">This isn’t the owner’s login</h1>
           <p className="text-sm text-muted-foreground">
-            You’re signed in as {session.user.email}. This account still needs the admin role before it can open the
-            panel.
+            You’re signed in as {session.user.email}. Only the store owner’s email can open the panel.
           </p>
           <Button variant="outline" className="h-11 w-full" onClick={() => void supabase.auth.signOut()}>
             Sign out

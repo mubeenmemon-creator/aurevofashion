@@ -27,3 +27,11 @@ export const getWhatsappSetup = createServerFn({ method: "GET" })
     const missing = whatsappMissing();
     return { configured: missing.length === 0, missing };
   });
+
+// Called after sign-in: turns the OWNER_EMAIL login into the admin. Everyone else gets false.
+export const claimOwnerAccess = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { claimOwner } = await import("./owner.server");
+    return { admin: await claimOwner(context.userId) };
+  });
