@@ -70,10 +70,11 @@ export default function ProductScreen() {
             data={photos}
             keyExtractor={(path, index) => path ?? String(index)}
             renderItem={({ item, index }) => (
-              <Photo path={item} label={`${product.name}, photo ${index + 1} of ${photos.length}`} priority={index === 0} className="aspect-[4/5]" />
+              <View style={{ width, aspectRatio: 4 / 5 }}>
+                <Photo path={item} label={`${product.name}, photo ${index + 1} of ${photos.length}`} priority={index === 0} className="flex-1" />
+              </View>
             )}
             getItemLayout={(_, index) => ({ length: width, offset: width * index, index })}
-            CellRendererComponent={({ children, style }) => <View style={[style, { width }]}>{children}</View>}
           />
         </ZoomTarget>
         <View className="gap-item px-margin pt-inset" style={{ width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" }}>

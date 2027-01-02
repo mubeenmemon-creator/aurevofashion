@@ -63,9 +63,9 @@ function Store() {
       if (!response.ok) throw new Error(data.error?.message ?? data.message ?? data.error ?? "Please check your details and try again.");
       const text = [
         `New Aurevo order ${data.orderNumber}`,
-        `Name: ${customer.name}`,
-        `Phone: ${customer.phone}`,
-        `Address: ${customer.address}, ${customer.city}`,
+        `Name: ${customer["name"]}`,
+        `Phone: ${customer["phone"]}`,
+        `Address: ${customer["address"]}, ${customer["city"]}`,
         ...data.items.map((i: { productName: string; size: string; quantity: number }) => `${i.productName} | Size ${i.size} | Qty ${i.quantity}`),
         `Total (Cash on Delivery): ${formatRs(data.total)}`,
       ].join("\n");

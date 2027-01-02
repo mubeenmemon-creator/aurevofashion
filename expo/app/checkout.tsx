@@ -42,6 +42,12 @@ export default function CheckoutScreen() {
   const addressRef = useRef<TextInputInstance>(null);
   const cityRef = useRef<TextInputInstance>(null);
 
+  // Typing in a field clears its own message.
+  const edit = (field: keyof Errors, set: (text: string) => void, text: string) => {
+    set(text);
+    if (errors[field]) setErrors(({ [field]: _gone, ...rest }) => rest);
+  };
+
   const buyable = lines.filter((line) => line.available);
 
   const place = async () => {
@@ -97,10 +103,10 @@ export default function CheckoutScreen() {
         contentContainerStyle={{ ...readable, padding: 20, paddingBottom: insets.bottom + 32, gap: 32 }}
       >
         <View className="gap-item">
-          <Field label="Full name" value={name} onChangeText={setName} error={errors.name ?? null} autoComplete="name" textContentType="name" autoCapitalize="words" returnKeyType="next" onSubmitEditing={() => phoneRef.current?.focus()} />
-          <Field ref={phoneRef} label="Phone" value={phone} onChangeText={setPhone} error={errors.phone ?? null} placeholder="03001234567" keyboardType="phone-pad" autoComplete="tel" textContentType="telephoneNumber" />
-          <Field ref={addressRef} label="Address" value={address} onChangeText={setAddress} error={errors.address ?? null} placeholder="House, street, area" autoComplete="street-address" textContentType="fullStreetAddress" returnKeyType="next" onSubmitEditing={() => cityRef.current?.focus()} />
-          <Field ref={cityRef} label="City" value={city} onChangeText={setCity} error={errors.city ?? null} autoComplete="postal-address-locality" textContentType="addressCity" autoCapitalize="words" returnKeyType="done" />
+          <Field label="Full name" value={name} onChangeText={(text) => edit("name", setName, text)} error={errors.name ?? null} autoComplete="name" textContentType="name" autoCapitalize="words" returnKeyType="next" onSubmitEditing={() => phoneRef.current?.focus()} />
+          <Field ref={phoneRef} label="Phone" value={phone} onChangeText={(text) => edit("phone", setPhone, text)} error={errors.phone ?? null} placeholder="03001234567" keyboardType="phone-pad" autoComplete="tel" textContentType="telephoneNumber" />
+          <Field ref={addressRef} label="Address" value={address} onChangeText={(text) => edit("address", setAddress, text)} error={errors.address ?? null} placeholder="House, street, area" autoComplete="street-address" textContentType="fullStreetAddress" returnKeyType="next" onSubmitEditing={() => cityRef.current?.focus()} />
+          <Field ref={cityRef} label="City" value={city} onChangeText={(text) => edit("city", setCity, text)} error={errors.city ?? null} autoComplete="postal-address-locality" textContentType="addressCity" autoCapitalize="words" returnKeyType="done" />
         </View>
 
         <View className="gap-stack">

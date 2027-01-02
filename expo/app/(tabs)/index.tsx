@@ -106,7 +106,7 @@ export default function ShopScreen() {
   const insets = useSafeAreaInsets();
   const clearance = useTabBarClearance();
   const { columns, width } = useColumns(150, 12, 20);
-  const list = useRef<FlatListInstance<Product>>(null);
+  const list = useRef<FlatListInstance>(null);
   const [category, setCategory] = useState<string | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
   const [gridOffset, setGridOffset] = useState(0);
